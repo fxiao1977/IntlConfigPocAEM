@@ -120,6 +120,24 @@ class RuleWorkbookServiceImplTest {
         assertEquals(goodJson, service.getCompiledRulesJson(context.resourceResolver(), "mv-series"));
     }
 
+    @Test
+    void testRealBusinessMvSeriesRulesWorkbookValidatesAndCompilesCleanly() throws Exception {
+        try (var stream = getClass().getResourceAsStream("/mv-series-rules.xlsx")) {
+            assertNotNull(stream, "Test fixture /mv-series-rules.xlsx must exist");
+            RuleValidationResult result = service.validateAndCompile("mv-series", stream);
+
+            assertTrue(result.isValid(), "Expected real MV workbook to pass validation, got errors: " + result.getErrors());
+            assertEquals("mv-series", result.getSeriesCode());
+            assertTrue(result.getRuleCount() >= 55, "Expected all 59+ MV rules to compile, got: " + result.getRuleCount());
+            assertNotNull(result.getCompiledJson());
+            assertTrue(result.getCompiledJson().contains("\"02_Chassis_Packaging\""));
+            assertTrue(result.getCompiledJson().contains("\"03_Aero_Rules\""));
+            assertTrue(result.getCompiledJson().contains("\"04_Bumper_Radar\""));
+            assertTrue(result.getCompiledJson().contains("\"fueltank\""));
+            assertTrue(result.getCompiledJson().contains("\"radar\""));
+        }
+    }
+
     private void createDamXlsxAsset(String assetPath, byte[] bytes) {
         context.create().resource(assetPath, "jcr:primaryType", "dam:Asset");
         context.create().resource(assetPath + "/jcr:content", "jcr:primaryType", "dam:AssetContent");

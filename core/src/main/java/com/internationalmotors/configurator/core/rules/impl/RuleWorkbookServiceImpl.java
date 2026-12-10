@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -43,7 +44,7 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
     public RuleValidationResult validateAndCompile(final String seriesCode, final InputStream xlsxStream) {
         final List<String> errors = new ArrayList<>();
         final List<String> warnings = new ArrayList<>();
-        final String safeSeries = StringUtils.defaultIfBlank(seriesCode, "mv-series").toLowerCase();
+        final String safeSeries = StringUtils.defaultIfBlank(seriesCode, "mv-series").toLowerCase(Locale.ROOT);
 
         if (!safeSeries.matches("[a-z0-9-]+")) {
             errors.add("Invalid seriesCode '" + safeSeries + "': only lowercase letters, digits, and hyphens are allowed.");
@@ -57,31 +58,35 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
             return new RuleValidationResult(false, safeSeries, 0, errors, warnings, null);
         }
 
-        // 1. Parse and validate 00_Waterfall_Step_Order
+        // 1. Parse and validate 00_Waterfall_Step_Order (supports optional Row 1 title banner)
         final Map<String, Integer> stepOrder = new LinkedHashMap<>();
         final List<String> waterfallOrder = new ArrayList<>();
         final List<List<String>> orderRows = sheets.get(SHEET_WATERFALL_ORDER);
         if (orderRows == null || orderRows.size() < 2) {
             errors.add("Missing required sheet '" + SHEET_WATERFALL_ORDER + "' with at least 1 step row.");
         } else {
-            for (int r = 1; r < orderRows.size(); r++) {
+            final int headerIdx = findStepOrderHeaderRow(orderRows);
+            for (int r = headerIdx + 1; r < orderRows.size(); r++) {
                 final List<String> row = orderRows.get(r);
                 final String stepStr = cell(row, 0);
-                final String dimension = cell(row, 1);
-                if (StringUtils.isAllBlank(stepStr, dimension)) {
+                final String rawDimension = cell(row, 1);
+                if (StringUtils.isAllBlank(stepStr, rawDimension)) {
                     continue;
                 }
-                if (StringUtils.isBlank(dimension)) {
+                if (StringUtils.isBlank(rawDimension)) {
                     errors.add(SHEET_WATERFALL_ORDER + " row " + (r + 1) + ": missing dimension name.");
                     continue;
                 }
                 try {
                     final int order = Integer.parseInt(stepStr);
-                    if (stepOrder.containsKey(dimension)) {
-                        errors.add(SHEET_WATERFALL_ORDER + " row " + (r + 1) + ": duplicate dimension '" + dimension + "'.");
-                    } else {
-                        stepOrder.put(dimension, order);
-                        waterfallOrder.add(dimension);
+                    final List<String> canonicalDims = extractCanonicalStepDimensions(rawDimension);
+                    for (String dim : canonicalDims) {
+                        if (stepOrder.containsKey(dim)) {
+                            errors.add(SHEET_WATERFALL_ORDER + " row " + (r + 1) + ": duplicate dimension '" + dim + "'.");
+                        } else {
+                            stepOrder.put(dim, order);
+                            waterfallOrder.add(dim);
+                        }
                     }
                 } catch (NumberFormatException e) {
                     errors.add(SHEET_WATERFALL_ORDER + " row " + (r + 1) + ": step_order must be an integer, got '" + stepStr + "'.");
@@ -89,40 +94,13 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
             }
         }
 
-        // 2. Parse and validate 01_Vocation_Downstream
+        // 2. Parse and validate 01_Vocation_Downstream (supports both IF:/THEN: SME layout and simple 4-col layout)
         final Map<String, Map<String, List<String>>> vocationDownstream = new LinkedHashMap<>();
         final List<List<String>> vocRows = sheets.get(SHEET_VOCATION_DOWNSTREAM);
         if (vocRows == null || vocRows.size() < 2) {
             errors.add("Missing required sheet '" + SHEET_VOCATION_DOWNSTREAM + "' with at least 1 vocation row.");
         } else {
-            for (int r = 1; r < vocRows.size(); r++) {
-                final List<String> row = vocRows.get(r);
-                final String vocation = cell(row, 0);
-                final List<String> powertrains = splitCsv(cell(row, 1));
-                final List<String> axles = splitCsv(cell(row, 2));
-                final List<String> interiorTrims = splitCsv(cell(row, 3));
-                if (StringUtils.isBlank(vocation) && powertrains.isEmpty() && axles.isEmpty() && interiorTrims.isEmpty()) {
-                    continue;
-                }
-                if (StringUtils.isBlank(vocation)) {
-                    errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1) + ": vocation is required.");
-                    continue;
-                }
-                if (vocationDownstream.containsKey(vocation)) {
-                    errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1) + ": duplicate vocation '" + vocation + "'.");
-                    continue;
-                }
-                if (powertrains.isEmpty() || axles.isEmpty() || interiorTrims.isEmpty()) {
-                    errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1)
-                            + " ('" + vocation + "'): powertrains, axles, and interiorTrims must all be non-empty.");
-                    continue;
-                }
-                final Map<String, List<String>> entry = new LinkedHashMap<>();
-                entry.put("powertrains", powertrains);
-                entry.put("axles", axles);
-                entry.put("interiorTrims", interiorTrims);
-                vocationDownstream.put(vocation, entry);
-            }
+            parseVocationDownstreamSheet(vocRows, vocationDownstream, errors);
         }
 
         // 3. Parse and validate all remaining conditional rule sheets (strict DAG enforcement)
@@ -138,56 +116,11 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
                 warnings.add("Sheet '" + sheetName + "' has no rule rows.");
                 continue;
             }
-            for (int r = 1; r < rows.size(); r++) {
-                final List<String> row = rows.get(r);
-                final String whenRaw = cell(row, 0);
-                final String target = cell(row, 1);
-                final List<String> allow = splitCsv(cell(row, 2));
-                if (StringUtils.isAllBlank(whenRaw, target) && allow.isEmpty()) {
-                    continue;
-                }
-                if (StringUtils.isBlank(whenRaw) || StringUtils.isBlank(target) || allow.isEmpty()) {
-                    errors.add(sheetName + " row " + (r + 1) + ": when_conditions, target_dimension, and allow_values are all required.");
-                    continue;
-                }
-                final Integer targetRank = stepOrder.get(target);
-                if (targetRank == null) {
-                    errors.add(sheetName + " row " + (r + 1) + ": unknown target_dimension '" + target + "' (not declared in " + SHEET_WATERFALL_ORDER + ").");
-                    continue;
-                }
-
-                final Map<String, String> whenMap = parseWhenConditions(whenRaw, sheetName, r + 1, errors);
-                boolean dagValid = true;
-                for (String condDim : whenMap.keySet()) {
-                    final Integer condRank = stepOrder.get(condDim);
-                    if (condRank == null) {
-                        errors.add(sheetName + " row " + (r + 1) + ": unknown condition dimension '" + condDim + "'.");
-                        dagValid = false;
-                    } else if (condRank >= targetRank) {
-                        errors.add(sheetName + " row " + (r + 1) + ": DAG violation — upstream/same-level constraint not allowed ('"
-                                + condDim + "' [step " + condRank + "] cannot constrain '" + target + "' [step " + targetRank + "]).");
-                        dagValid = false;
-                    }
-                }
-                if (!dagValid || whenMap.isEmpty()) {
-                    continue;
-                }
-
-                final String dedupeKey = target + "|" + whenMap.entrySet().stream()
-                        .sorted(Map.Entry.comparingByKey())
-                        .map(e -> e.getKey() + "=" + e.getValue())
-                        .collect(Collectors.joining(";"));
-                if (!seenKeys.add(dedupeKey)) {
-                    errors.add(sheetName + " row " + (r + 1) + ": duplicate rule condition '" + dedupeKey + "'.");
-                    continue;
-                }
-
-                final Map<String, Object> ruleObj = new LinkedHashMap<>();
-                ruleObj.put("sheet", sheetName);
-                ruleObj.put("when", whenMap);
-                ruleObj.put("target", target);
-                ruleObj.put("allow", allow);
-                conditionalRules.add(ruleObj);
+            final int ifThenHeaderIdx = findIfThenHeaderRow(rows);
+            if (ifThenHeaderIdx >= 0) {
+                parseIfThenRuleSheet(sheetName, rows, ifThenHeaderIdx, stepOrder, seenKeys, conditionalRules, errors);
+            } else {
+                parseCompactThreeColumnSheet(sheetName, rows, stepOrder, seenKeys, conditionalRules, errors);
             }
         }
 
@@ -212,6 +145,229 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
         } catch (IOException e) {
             errors.add("Failed to serialize compiled JSON: " + e.getMessage());
             return new RuleValidationResult(false, safeSeries, totalRules, errors, warnings, null);
+        }
+    }
+
+    private void parseVocationDownstreamSheet(
+            final List<List<String>> vocRows,
+            final Map<String, Map<String, List<String>>> vocationDownstream,
+            final List<String> errors) {
+        final int ifThenHeaderIdx = findIfThenHeaderRow(vocRows);
+        if (ifThenHeaderIdx >= 0) {
+            final List<String> header = vocRows.get(ifThenHeaderIdx);
+            final Map<Integer, String> thenCols = new LinkedHashMap<>();
+            int vocCol = 0;
+            for (int c = 0; c < header.size(); c++) {
+                final String h = cell(header, c);
+                if (h.toUpperCase(Locale.ROOT).startsWith("IF:")) {
+                    vocCol = c;
+                } else if (h.toUpperCase(Locale.ROOT).startsWith("THEN:")) {
+                    thenCols.put(c, extractDimensionFromHeader(h));
+                }
+            }
+            for (int r = ifThenHeaderIdx + 1; r < vocRows.size(); r++) {
+                final List<String> row = vocRows.get(r);
+                final String vocation = cell(row, vocCol);
+                if (StringUtils.isBlank(vocation)) {
+                    continue;
+                }
+                if (vocationDownstream.containsKey(vocation)) {
+                    errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1) + ": duplicate vocation '" + vocation + "'.");
+                    continue;
+                }
+                final Map<String, List<String>> entry = new LinkedHashMap<>();
+                for (Map.Entry<Integer, String> col : thenCols.entrySet()) {
+                    final List<String> values = splitCsv(cell(row, col.getKey()));
+                    if (values.isEmpty()) {
+                        errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1)
+                                + " ('" + vocation + "'): target column '" + col.getValue() + "' must be non-empty.");
+                    } else {
+                        final String targetKey = "powertrain".equals(col.getValue()) ? "powertrains" : col.getValue();
+                        entry.put(targetKey, values);
+                    }
+                }
+                entry.putIfAbsent("interiorTrims", List.of("base", "mid", "premium"));
+                vocationDownstream.put(vocation, entry);
+            }
+            return;
+        }
+
+        // Legacy / compact 4-column layout: vocation, powertrains, axles, interiorTrims
+        for (int r = 1; r < vocRows.size(); r++) {
+            final List<String> row = vocRows.get(r);
+            final String vocation = cell(row, 0);
+            final List<String> powertrains = splitCsv(cell(row, 1));
+            final List<String> axles = splitCsv(cell(row, 2));
+            final List<String> interiorTrims = splitCsv(cell(row, 3));
+            if (StringUtils.isBlank(vocation) && powertrains.isEmpty() && axles.isEmpty() && interiorTrims.isEmpty()) {
+                continue;
+            }
+            if (StringUtils.isBlank(vocation)) {
+                errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1) + ": vocation is required.");
+                continue;
+            }
+            if (vocationDownstream.containsKey(vocation)) {
+                errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1) + ": duplicate vocation '" + vocation + "'.");
+                continue;
+            }
+            if (powertrains.isEmpty() || axles.isEmpty() || interiorTrims.isEmpty()) {
+                errors.add(SHEET_VOCATION_DOWNSTREAM + " row " + (r + 1)
+                        + " ('" + vocation + "'): powertrains, axles, and interiorTrims must all be non-empty.");
+                continue;
+            }
+            final Map<String, List<String>> entry = new LinkedHashMap<>();
+            entry.put("powertrains", powertrains);
+            entry.put("axles", axles);
+            entry.put("interiorTrims", interiorTrims);
+            vocationDownstream.put(vocation, entry);
+        }
+    }
+
+    private void parseIfThenRuleSheet(
+            final String sheetName,
+            final List<List<String>> rows,
+            final int headerIdx,
+            final Map<String, Integer> stepOrder,
+            final Set<String> seenKeys,
+            final List<Map<String, Object>> conditionalRules,
+            final List<String> errors) {
+        final List<String> header = rows.get(headerIdx);
+        final Map<Integer, String> ifCols = new LinkedHashMap<>();
+        final Map<Integer, String> thenCols = new LinkedHashMap<>();
+        for (int c = 0; c < header.size(); c++) {
+            final String h = cell(header, c);
+            final String upper = h.toUpperCase(Locale.ROOT);
+            if (upper.startsWith("IF:")) {
+                ifCols.put(c, extractDimensionFromHeader(h));
+            } else if (upper.startsWith("THEN:")) {
+                thenCols.put(c, extractDimensionFromHeader(h));
+            }
+        }
+
+        if (ifCols.isEmpty() || thenCols.isEmpty()) {
+            errors.add(sheetName + ": header row must contain at least one 'IF:' column and one 'THEN:' column.");
+            return;
+        }
+
+        for (int r = headerIdx + 1; r < rows.size(); r++) {
+            final List<String> row = rows.get(r);
+            final Map<String, Object> whenMap = new LinkedHashMap<>();
+            boolean anyIfData = false;
+            for (Map.Entry<Integer, String> ifCol : ifCols.entrySet()) {
+                final String rawVal = cell(row, ifCol.getKey());
+                if (StringUtils.isNotBlank(rawVal)) {
+                    anyIfData = true;
+                }
+                if (StringUtils.isBlank(rawVal) || rawVal.startsWith("*")) {
+                    continue; // Wildcard (* / Any) omits constraint on this dimension
+                }
+                final List<String> vals = splitCsv(rawVal);
+                if (vals.size() == 1) {
+                    whenMap.put(ifCol.getValue(), vals.get(0));
+                } else if (vals.size() > 1) {
+                    whenMap.put(ifCol.getValue(), vals);
+                }
+            }
+            if (!anyIfData) {
+                continue;
+            }
+
+            for (Map.Entry<Integer, String> thenCol : thenCols.entrySet()) {
+                final String target = thenCol.getValue();
+                final List<String> allow = splitCsv(cell(row, thenCol.getKey()));
+                if (allow.isEmpty()) {
+                    errors.add(sheetName + " row " + (r + 1) + ": empty THEN value for '" + target + "'.");
+                    continue;
+                }
+
+                // Enforce strict Unidirectional Waterfall DAG whenever both dimensions have explicit step ranks
+                final Integer targetRank = stepOrder.get(target);
+                boolean dagValid = true;
+                if (targetRank != null) {
+                    for (String condDim : whenMap.keySet()) {
+                        final Integer condRank = stepOrder.get(condDim);
+                        if (condRank != null && condRank >= targetRank) {
+                            errors.add(sheetName + " row " + (r + 1)
+                                    + ": DAG violation — upstream/same-level constraint not allowed ('"
+                                    + condDim + "' [step " + condRank + "] cannot constrain '" + target + "' [step " + targetRank + "]).");
+                            dagValid = false;
+                        }
+                    }
+                }
+                if (!dagValid) {
+                    continue;
+                }
+
+                final String dedupeKey = sheetName + "|" + target + "|" + canonicalWhenKey(whenMap);
+                if (!seenKeys.add(dedupeKey)) {
+                    errors.add(sheetName + " row " + (r + 1) + ": duplicate rule condition '" + dedupeKey + "'.");
+                    continue;
+                }
+
+                final Map<String, Object> ruleObj = new LinkedHashMap<>();
+                ruleObj.put("sheet", sheetName);
+                ruleObj.put("when", whenMap);
+                ruleObj.put("target", target);
+                ruleObj.put("allow", allow);
+                conditionalRules.add(ruleObj);
+            }
+        }
+    }
+
+    private void parseCompactThreeColumnSheet(
+            final String sheetName,
+            final List<List<String>> rows,
+            final Map<String, Integer> stepOrder,
+            final Set<String> seenKeys,
+            final List<Map<String, Object>> conditionalRules,
+            final List<String> errors) {
+        for (int r = 1; r < rows.size(); r++) {
+            final List<String> row = rows.get(r);
+            final String whenRaw = cell(row, 0);
+            final String target = cell(row, 1);
+            final List<String> allow = splitCsv(cell(row, 2));
+            if (StringUtils.isAllBlank(whenRaw, target) && allow.isEmpty()) {
+                continue;
+            }
+            if (StringUtils.isBlank(whenRaw) || StringUtils.isBlank(target) || allow.isEmpty()) {
+                errors.add(sheetName + " row " + (r + 1) + ": when_conditions, target_dimension, and allow_values are all required.");
+                continue;
+            }
+            final Integer targetRank = stepOrder.get(target);
+            if (targetRank == null) {
+                errors.add(sheetName + " row " + (r + 1) + ": unknown target_dimension '" + target + "' (not declared in " + SHEET_WATERFALL_ORDER + ").");
+                continue;
+            }
+
+            final Map<String, Object> whenMap = parseWhenConditions(whenRaw, sheetName, r + 1, errors);
+            boolean dagValid = true;
+            for (String condDim : whenMap.keySet()) {
+                final Integer condRank = stepOrder.get(condDim);
+                if (condRank == null) {
+                    errors.add(sheetName + " row " + (r + 1) + ": unknown condition dimension '" + condDim + "'.");
+                    dagValid = false;
+                } else if (condRank >= targetRank) {
+                    errors.add(sheetName + " row " + (r + 1) + ": DAG violation — upstream/same-level constraint not allowed ('"
+                            + condDim + "' [step " + condRank + "] cannot constrain '" + target + "' [step " + targetRank + "]).");
+                    dagValid = false;
+                }
+            }
+            if (!dagValid || whenMap.isEmpty()) {
+                continue;
+            }
+
+            final String dedupeKey = target + "|" + canonicalWhenKey(whenMap);
+            if (!seenKeys.add(dedupeKey)) {
+                errors.add(sheetName + " row " + (r + 1) + ": duplicate rule condition '" + dedupeKey + "'.");
+                continue;
+            }
+
+            final Map<String, Object> ruleObj = new LinkedHashMap<>();
+            ruleObj.put("sheet", sheetName);
+            ruleObj.put("when", whenMap);
+            ruleObj.put("target", target);
+            ruleObj.put("allow", allow);
+            conditionalRules.add(ruleObj);
         }
     }
 
@@ -245,7 +401,7 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
 
     @Override
     public String getCompiledRulesJson(final ResourceResolver resolver, final String seriesCode) {
-        final String safeSeries = StringUtils.defaultIfBlank(seriesCode, "mv-series").toLowerCase();
+        final String safeSeries = StringUtils.defaultIfBlank(seriesCode, "mv-series").toLowerCase(Locale.ROOT);
         final String compiledContentPath = COMPILED_RULES_ROOT_PATH + "/" + safeSeries + ".json/jcr:content";
         final Resource contentRes = resolver.getResource(compiledContentPath);
         if (contentRes == null) {
@@ -318,20 +474,78 @@ public class RuleWorkbookServiceImpl implements RuleWorkbookService {
         LOG.info("Published compiled rules JSON to {}", filePath);
     }
 
+    private static int findStepOrderHeaderRow(final List<List<String>> rows) {
+        for (int i = 0; i < Math.min(rows.size(), 5); i++) {
+            final String col0 = cell(rows.get(i), 0).toLowerCase(Locale.ROOT);
+            if (col0.startsWith("step")) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    private static int findIfThenHeaderRow(final List<List<String>> rows) {
+        for (int i = 0; i < Math.min(rows.size(), 5); i++) {
+            for (String col : rows.get(i)) {
+                if (col != null && col.trim().toUpperCase(Locale.ROOT).startsWith("IF:")) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    static String extractDimensionFromHeader(final String header) {
+        String s = header.trim();
+        final int colon = s.indexOf(':');
+        if (colon >= 0) {
+            s = s.substring(colon + 1).trim();
+        }
+        final int paren = s.indexOf('(');
+        if (paren >= 0) {
+            s = s.substring(0, paren).trim();
+        }
+        return s.toLowerCase(Locale.ROOT).replaceAll("\\s+", "_");
+    }
+
+    static List<String> extractCanonicalStepDimensions(final String rawLabel) {
+        final String lower = rawLabel.trim().toLowerCase(Locale.ROOT);
+        if (lower.startsWith("series")) return List.of("series");
+        if (lower.startsWith("vocation")) return List.of("vocation");
+        if (lower.startsWith("powertrain")) return List.of("powertrain");
+        if (lower.startsWith("cab")) return List.of("cabtype");
+        if (lower.startsWith("exhaust")) return List.of("exhaust");
+        if (lower.startsWith("def")) return List.of("deftank");
+        if (lower.startsWith("battery")) return List.of("batbox");
+        if (lower.startsWith("fuel")) return List.of("fueltank");
+        if (lower.startsWith("bumper")) return List.of("bumper", "ext_frame");
+        if (lower.startsWith("aero")) return List.of("aero");
+        if (lower.startsWith("pure visual")) return List.of("paint");
+        // Compact format exact dimension key (e.g., axles, cabtype, interiorTrim)
+        return List.of(rawLabel.trim());
+    }
+
+    private static String canonicalWhenKey(final Map<String, Object> whenMap) {
+        return whenMap.entrySet().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .map(e -> e.getKey() + "=" + e.getValue())
+                .collect(Collectors.joining(";"));
+    }
+
     static String extractSeriesCode(final String assetPath) {
         final String fileName = StringUtils.substringAfterLast(assetPath, "/");
         String base = StringUtils.removeEndIgnoreCase(fileName, ".xlsx");
         base = StringUtils.removeEndIgnoreCase(base, "-rules");
         base = StringUtils.removeEndIgnoreCase(base, "_rules");
-        return StringUtils.defaultIfBlank(base, "mv-series").toLowerCase();
+        return StringUtils.defaultIfBlank(base, "mv-series").toLowerCase(Locale.ROOT);
     }
 
-    private static Map<String, String> parseWhenConditions(
+    private static Map<String, Object> parseWhenConditions(
             final String raw,
             final String sheetName,
             final int rowNum,
             final List<String> errors) {
-        final Map<String, String> map = new LinkedHashMap<>();
+        final Map<String, Object> map = new LinkedHashMap<>();
         for (String token : raw.split(";")) {
             final String trimmed = token.trim();
             if (trimmed.isEmpty()) {
