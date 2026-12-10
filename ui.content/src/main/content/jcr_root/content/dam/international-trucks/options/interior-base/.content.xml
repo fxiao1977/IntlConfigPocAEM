@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Classic Trim">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="base"
+                displayName="Classic Trim"
+                shortDescription="Durable charcoal vinyl/fabric seating, matte slate instrument panel, and heavy-duty rubber flooring built for work fleets."
+                trimTier="base"
+                swatchType="none"
+                dmAssetToken="interior_base_360"
+                detailModalTitle="Classic Trim"
+                detailModalBody="Durable charcoal vinyl/fabric seating, matte slate instrument panel, and heavy-duty rubber flooring built for work fleets."/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>
