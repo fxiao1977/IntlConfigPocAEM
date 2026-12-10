@@ -1,0 +1,5 @@
+{
+  "user.mapping": [
+    "intl-config-poc-aem.core:intl-config-rules-service=[intl-config-rules-service]"
+  ]
+}

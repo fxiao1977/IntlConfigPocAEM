@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/international-trucks" mode="merge"/>
+    <filter root="/content/cq:graphql/international-trucks" mode="merge"/>
+    <filter root="/content/dam/international-trucks" mode="merge"/>
+</workspaceFilter>

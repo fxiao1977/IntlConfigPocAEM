@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Silver Metallic">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="picker_silver"
+                displayName="Silver Metallic"
+                shortDescription="Classic fleet metallic silver finish."
+                trimTier="n/a"
+                swatchType="color-hex"
+                swatchHex="#9EA3A8"
+                dmAssetToken="9EA3A8"
+                detailModalTitle="Silver Metallic"
+                detailModalBody="Basecoat/clearcoat metallic finish rendered dynamically via Adobe Dynamic Media op_colorize."
+                comparisonSpecs="\{&quot;paintCode&quot;:&quot;INTL-SLV-01&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

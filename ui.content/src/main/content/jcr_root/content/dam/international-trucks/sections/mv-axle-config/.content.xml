@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="MV Axle Configuration">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-section" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                sectionCode="axles"
+                displayName="Axle Configuration"
+                selectionType="single-select"
+                isRequired="{Boolean}true"
+                tooltipTitle="Drive Axle Layout"
+                tooltipContent="Select 4x2 for standard medium-duty payloads or 6x4 for heavy vocational loads."
+                defaultOption="/content/dam/international-trucks/options/axle-4x2"
+                options="[/content/dam/international-trucks/options/axle-4x2,/content/dam/international-trucks/options/axle-6x4]"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

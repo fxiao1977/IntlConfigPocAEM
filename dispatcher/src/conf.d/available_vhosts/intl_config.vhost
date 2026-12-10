@@ -1,0 +1,38 @@
+Include conf.d/variables/custom.vars
+
+<VirtualHost *:80>
+    ServerName "publish"
+    ServerAlias "*"
+    DocumentRoot "${DOCROOT}"
+
+    <Directory />
+        <IfModule disp_apache2.c>
+            ModMimeUsePathInfo On
+            SetHandler dispatcher-handler
+        </IfModule>
+        Options FollowSymLinks
+        AllowOverride None
+    </Directory>
+
+    <Directory "${DOCROOT}">
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    <IfModule disp_apache2.c>
+        DispatcherUseProcessedURL On
+        DispatcherPassError 0
+    </IfModule>
+
+    <IfModule mod_headers.c>
+        Header add X-Vhost "intl-config-publish"
+    </IfModule>
+
+    # Edge & CDN caching for GraphQL Persisted Queries
+    <LocationMatch "^/graphql/execute\.json/international-trucks/.*$">
+        <IfModule mod_headers.c>
+            Header set Cache-Control "public, max-age=300, stale-while-revalidate=600"
+            Header set Surrogate-Control "max-age=600, stale-while-revalidate=1200"
+        </IfModule>
+    </LocationMatch>
+</VirtualHost>

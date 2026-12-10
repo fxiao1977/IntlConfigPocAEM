@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Day Cab">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="day"
+                displayName="Day Cab"
+                shortDescription="Standard two-door cab maximizing usable body length and payload."
+                trimTier="base"
+                swatchType="none"
+                dmAssetToken="daycab"
+                detailModalTitle="Day Cab"
+                detailModalBody="107-inch BBC day cab offering optimal maneuverability and visibility."
+                comparisonSpecs="\{&quot;seating&quot;:&quot;Up to 3&quot;,&quot;bbc&quot;:&quot;107 in&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

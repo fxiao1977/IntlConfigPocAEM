@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="MV Paint Color">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-section" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                sectionCode="paint"
+                displayName="Paint Color"
+                selectionType="single-select"
+                isRequired="{Boolean}true"
+                tooltipTitle="Dynamic Media Live Colorization"
+                tooltipContent="Swatches drive Adobe Dynamic Media op_colorize rendering in real time."
+                defaultOption="/content/dam/international-trucks/options/paint-silver"
+                options="[/content/dam/international-trucks/options/paint-silver,/content/dam/international-trucks/options/paint-green]"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

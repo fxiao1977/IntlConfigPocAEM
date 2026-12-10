@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Regional Delivery Box Van">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="delivery"
+                displayName="Regional Delivery (Box Van)"
+                shortDescription="Dry van straight truck tailored for urban and regional freight delivery."
+                trimTier="n/a"
+                swatchType="none"
+                dmAssetToken="delivery"
+                detailModalTitle="Regional Delivery Box Van"
+                detailModalBody="Optimized frame rails for 24-26 ft dry van bodies and liftgate integration."
+                comparisonSpecs="\{&quot;gvwr&quot;:&quot;25,999 - 33,000 lbs&quot;,&quot;bodyLength&quot;:&quot;24 - 26 ft&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Extended Cab">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="ext"
+                displayName="Extended Cab"
+                shortDescription="Added behind-seat interior storage and optional rear bench seating."
+                trimTier="mid"
+                swatchType="none"
+                dmAssetToken="extcab"
+                detailModalTitle="Extended Cab"
+                detailModalBody="Adds 26 inches of rear cab space for tools, gear, or extra crew."
+                comparisonSpecs="\{&quot;seating&quot;:&quot;Up to 5&quot;,&quot;bbc&quot;:&quot;133 in&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,42 @@
+/intl_config {
+    /clientheaders {
+        $include "../clientheaders/default_clientheaders.any"
+    }
+    /virtualhosts {
+        "*"
+    }
+    /renders {
+        $include "../renders/default_renders.any"
+    }
+    /filter {
+        $include "../filters/filters.any"
+    }
+    /cache {
+        /docroot "${DOCROOT}"
+        /statfileslevel "2"
+        /allowAuthorized "0"
+        /serveStaleOnError "1"
+        /rules {
+            $include "../cache/rules.any"
+        }
+        /invalidate {
+            /0000 { /glob "*" /type "deny" }
+            /0001 { /glob "*.html" /type "allow" }
+            /0002 { /glob "*.json" /type "allow" }
+        }
+        /allowedClients {
+            $include "../cache/default_invalidate.any"
+        }
+        /headers {
+            "Cache-Control"
+            "Content-Disposition"
+            "Content-Type"
+            "Expires"
+            "Last-Modified"
+            "X-Content-Type-Options"
+            "Access-Control-Allow-Origin"
+        }
+        /gracePeriod "2"
+        /enableTTL "1"
+    }
+}

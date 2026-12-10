@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Crew Cab">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="crew"
+                displayName="Crew Cab"
+                shortDescription="Full four-door cab seating up to six crew members comfortably."
+                trimTier="premium"
+                swatchType="none"
+                dmAssetToken="crewcab"
+                detailModalTitle="Crew Cab"
+                detailModalBody="Four full-size doors with generous second-row legroom for utility and municipal crews."
+                comparisonSpecs="\{&quot;seating&quot;:&quot;Up to 6&quot;,&quot;bbc&quot;:&quot;152 in&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

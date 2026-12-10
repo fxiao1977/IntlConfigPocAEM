@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="6x4 Axle">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="6x4"
+                displayName="6x4 Tandem Drive Axle"
+                shortDescription="Heavy-duty tandem rear drive axles for higher GVWR and traction."
+                trimTier="n/a"
+                swatchType="none"
+                dmAssetToken="6x4"
+                detailModalTitle="6x4 Tandem Configuration"
+                detailModalBody="Provides increased payload capacity and traction for heavy vocational upfits."
+                comparisonSpecs="\{&quot;rearAxleRating&quot;:&quot;40,000 lbs&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

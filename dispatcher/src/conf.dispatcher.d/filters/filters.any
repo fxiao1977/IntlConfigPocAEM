@@ -1,0 +1,11 @@
+# Standard AEMaaCS default filters
+$include "./default_filters.any"
+
+# Allow International Trucks GraphQL Persisted Queries (GET/HEAD only)
+/0100 { /type "allow" /method "(GET|HEAD)" /url "/graphql/execute.json/international-trucks/*" }
+
+# Allow International Trucks DAM Content Fragments, Dynamic Media assets, and compiled JSON rules
+/0101 { /type "allow" /method "(GET|HEAD)" /url "/content/dam/international-trucks/*" }
+
+# Allow configurator bootstrap and compiled rules JSON selectors
+/0102 { /type "allow" /method "GET" /selectors "(bootstrap|rules)" /extension "json" /path "/content/*" }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="4x2 Axle">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="4x2"
+                displayName="4x2 Single Drive Axle"
+                shortDescription="Standard single rear drive axle for optimal weight and fuel efficiency."
+                trimTier="n/a"
+                swatchType="none"
+                dmAssetToken="4x2"
+                detailModalTitle="4x2 Drive Configuration"
+                detailModalBody="Ideal for regional delivery and standard vocational duty cycles."
+                comparisonSpecs="\{&quot;rearAxleRating&quot;:&quot;19,000 - 23,000 lbs&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Truck Configurator"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+                    <properties
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Properties"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <seriesCode
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Truck Series"
+                                                fieldDescription="Select the International truck series to load from AEM GraphQL."
+                                                name="./seriesCode">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <mv jcr:primaryType="nt:unstructured" text="MV Series" value="mv-series"/>
+                                                    <emv jcr:primaryType="nt:unstructured" text="eMV Series" value="emv-series"/>
+                                                    <hv jcr:primaryType="nt:unstructured" text="HV Series" value="hv-series"/>
+                                                    <hx jcr:primaryType="nt:unstructured" text="HX Series" value="hx-series"/>
+                                                    <lt jcr:primaryType="nt:unstructured" text="LT Series" value="lt-series"/>
+                                                    <rh jcr:primaryType="nt:unstructured" text="RH Series" value="rh-series"/>
+                                                    <cv jcr:primaryType="nt:unstructured" text="CV Series" value="cv-series"/>
+                                                    <c8r jcr:primaryType="nt:unstructured" text="C8R Series" value="c8r"/>
+                                                </items>
+                                            </seriesCode>
+                                            <layoutVariant
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Layout Variant"
+                                                name="./layoutVariant">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <v02b jcr:primaryType="nt:unstructured" text="International Design v02b (Full-bleed Overlay)" value="v02b"/>
+                                                    <volvoSplit jcr:primaryType="nt:unstructured" text="Vertical Split Stage" value="volvo-split"/>
+                                                </items>
+                                            </layoutVariant>
+                                            <dynamicMediaBaseUrlOverride
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Dynamic Media Base URL Override"
+                                                fieldDescription="Optional override for the OSGi Dynamic Media delivery domain."
+                                                name="./dynamicMediaBaseUrlOverride"/>
+                                            <enableInterior360
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                checked="{Boolean}true"
+                                                name="./enableInterior360"
+                                                text="Enable 360 Interior Panorama"
+                                                uncheckedValue="false"
+                                                value="true"/>
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </properties>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

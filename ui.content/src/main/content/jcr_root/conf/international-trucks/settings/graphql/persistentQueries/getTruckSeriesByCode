@@ -1,0 +1,55 @@
+query getTruckSeriesByCode($seriesCode: String!) {
+  truckSeriesList(
+    filter: { seriesCode: { _expressions: [{ value: $seriesCode }] } }
+  ) {
+    items {
+      _path
+      seriesCode
+      displayName
+      tagline
+      environments
+      standardAngles
+      dmAssetPrefix
+      featureGroups {
+        _path
+        groupCode
+        displayName
+        sortOrder
+        isGuidedStep
+        guidedStepOrder
+        defaultCameraAngle
+        sections {
+          _path
+          sectionCode
+          displayName
+          selectionType
+          isRequired
+          tooltipTitle
+          tooltipContent {
+            plaintext
+          }
+          defaultOption {
+            _path
+            optionCode
+            displayName
+          }
+          options {
+            _path
+            optionCode
+            displayName
+            shortDescription
+            trimTier
+            swatchType
+            swatchHex
+            dmAssetToken
+            detailModalTitle
+            detailModalBody {
+              json
+            }
+            comparisonSpecs
+          }
+        }
+      }
+    }
+  }
+}

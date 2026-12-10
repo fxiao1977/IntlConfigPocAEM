@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Cummins L9">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="isl9"
+                displayName="Cummins L9"
+                shortDescription="High-output 8.9L diesel with 260-380 hp and up to 1,250 lb-ft torque."
+                trimTier="premium"
+                swatchType="none"
+                dmAssetToken="l9"
+                detailModalTitle="Cummins L9 Diesel Engine"
+                detailModalBody="Wet-sleeve heavy-duty design built for severe vocational and regional tractor duty."
+                comparisonSpecs="\{&quot;horsepower&quot;:&quot;260 - 380 hp&quot;,&quot;torque&quot;:&quot;720 - 1,250 lb-ft&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

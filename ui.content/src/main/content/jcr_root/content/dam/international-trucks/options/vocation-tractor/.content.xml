@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Tractor">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="tractor"
+                displayName="Regional Tractor"
+                shortDescription="Day cab fifth-wheel tractor for regional freight and distribution."
+                trimTier="n/a"
+                swatchType="none"
+                dmAssetToken="truck"
+                detailModalTitle="Regional Tractor Configuration"
+                detailModalBody="Engineered for short-haul and regional trailer operations with tight turning radius."
+                comparisonSpecs="\{&quot;gvwr&quot;:&quot;33,000 - 54,600 lbs&quot;,&quot;wheelbase&quot;:&quot;152 - 193 in&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

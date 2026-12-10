@@ -1,0 +1,48 @@
+{
+  "seriesCode": "mv-series",
+  "version": "1.0",
+  "status": "VALID",
+  "compiledAt": "2026-12-10T10:50:00Z",
+  "ruleCount": 13,
+  "waterfallOrder": [
+    "vocation",
+    "powertrain",
+    "axles",
+    "cabtype",
+    "aero",
+    "interiorTrim"
+  ],
+  "vocationDownstream": {
+    "delivery": {
+      "powertrains": ["isb6p7", "isl9", "electric"],
+      "axles": ["4x2", "6x4"],
+      "interiorTrims": ["base", "mid", "premium"]
+    },
+    "snow_plow": {
+      "powertrains": ["isb6p7", "isl9"],
+      "axles": ["4x2"],
+      "interiorTrims": ["base", "mid"]
+    },
+    "recovery": {
+      "powertrains": ["isb6p7", "isl9", "electric"],
+      "axles": ["4x2"],
+      "interiorTrims": ["base", "mid", "premium"]
+    },
+    "tractor": {
+      "powertrains": ["isl9", "isb6p7"],
+      "axles": ["6x4", "4x2"],
+      "interiorTrims": ["base", "mid", "premium"]
+    }
+  },
+  "conditionalRules": [
+    { "sheet": "02_Chassis_Packaging", "when": { "powertrain": "electric" }, "target": "axles", "allow": ["4x2"] },
+    { "sheet": "02_Chassis_Packaging", "when": { "vocation": "tractor" }, "target": "cabtype", "allow": ["day", "ext"] },
+    { "sheet": "02_Chassis_Packaging", "when": { "powertrain": "electric" }, "target": "cabtype", "allow": ["day", "ext"] },
+    { "sheet": "03_Aero_Rules", "when": { "vocation": "tractor", "cabtype": "day" }, "target": "aero", "allow": ["none", "roof_fairing", "full_aero"] },
+    { "sheet": "03_Aero_Rules", "when": { "vocation": "delivery", "cabtype": "day" }, "target": "aero", "allow": ["none", "roof_fairing"] },
+    { "sheet": "03_Aero_Rules", "when": { "vocation": "recovery", "cabtype": "day" }, "target": "aero", "allow": ["none", "roof_fairing"] },
+    { "sheet": "03_Aero_Rules", "when": { "vocation": "snow_plow" }, "target": "aero", "allow": ["none"] },
+    { "sheet": "03_Aero_Rules", "when": { "cabtype": "ext" }, "target": "aero", "allow": ["none"] },
+    { "sheet": "03_Aero_Rules", "when": { "cabtype": "crew" }, "target": "aero", "allow": ["none"] }
+  ]
+}

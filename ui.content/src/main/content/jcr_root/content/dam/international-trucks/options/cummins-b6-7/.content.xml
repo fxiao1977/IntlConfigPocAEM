@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Cummins B6.7">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="isb6p7"
+                displayName="Cummins B6.7"
+                shortDescription="Proven 6.7L inline-6 diesel delivering 200-325 hp and up to 750 lb-ft torque."
+                trimTier="base"
+                swatchType="none"
+                dmAssetToken="b67"
+                detailModalTitle="Cummins B6.7 Diesel Engine"
+                detailModalBody="Industry benchmark for medium-duty reliability and low total cost of ownership."
+                comparisonSpecs="\{&quot;horsepower&quot;:&quot;200 - 325 hp&quot;,&quot;torque&quot;:&quot;520 - 750 lb-ft&quot;}"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

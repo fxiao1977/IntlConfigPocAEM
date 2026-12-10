@@ -1,0 +1,45 @@
+{
+  "alloworigin": [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "http://localhost:8091",
+    "https://intl-truck-poc.vercel.app",
+    "https://experience.adobe.com",
+    "https://universal-editor-service.adobe.io"
+  ],
+  "alloworiginregexp": [
+    "https://intel-truck-.*-poc-1bb6\\.vercel\\.app"
+  ],
+  "allowedpaths": [
+    "/graphql/execute\\.json/international-trucks/.*",
+    "/content/cq:graphql/international-trucks/endpoint\\.json",
+    "/content/dam/international-trucks/.*",
+    "/api/assets/international-trucks/.*",
+    "/adobe/sites/cf/fragments/.*"
+  ],
+  "supportedheaders": [
+    "Authorization",
+    "Origin",
+    "Accept",
+    "X-Requested-With",
+    "Content-Type",
+    "Access-Control-Request-Method",
+    "Access-Control-Request-Headers",
+    "If-Match",
+    "CSRF-Token"
+  ],
+  "supportedmethods": [
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "POST",
+    "PUT",
+    "PATCH"
+  ],
+  "exposedheaders": [
+    "Cache-Control",
+    "ETag"
+  ],
+  "maxage": 1800,
+  "supportscredentials": true
+}

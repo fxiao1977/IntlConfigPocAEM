@@ -1,0 +1,7 @@
+{
+  "graphqlEndpoint": "/content/cq:graphql/international-trucks/endpoint.json",
+  "persistedQueryPrefix": "/graphql/execute.json/international-trucks",
+  "dynamicMediaBaseUrl": "https://s7d1.scene7.com/is/image/InternationalMotors",
+  "frontendAppUrl": "https://intl-truck-poc.vercel.app",
+  "defaultSeriesCode": "mv-series"
+}

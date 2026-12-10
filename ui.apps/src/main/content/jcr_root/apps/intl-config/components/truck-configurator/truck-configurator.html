@@ -1,0 +1,18 @@
+<sly data-sly-use.model="com.internationalmotors.configurator.core.models.TruckConfiguratorModel"
+     data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+    <div class="intl-truck-configurator"
+         data-series-code="${model.seriesCode}"
+         data-layout-variant="${model.layoutVariant}"
+         data-graphql-endpoint="${model.graphqlEndpoint}"
+         data-persisted-query-url="${model.persistedQueryUrl}"
+         data-dm-base-url="${model.dynamicMediaBaseUrl}"
+         data-frontend-app-url="${model.frontendAppUrl}"
+         data-enable-interior-360="${model.enableInterior360}">
+        <div class="intl-truck-configurator__placeholder" data-sly-test="${wcmmode.edit || wcmmode.design}">
+            <strong>International Trucks Configurator</strong>
+            <span>Series: ${model.seriesCode} | Layout: ${model.layoutVariant}</span>
+            <code>${model.persistedQueryUrl}</code>
+        </div>
+    </div>
+    <sly data-sly-call="${clientlib.all @ categories='intl-config.configurator'}"/>
+</sly>

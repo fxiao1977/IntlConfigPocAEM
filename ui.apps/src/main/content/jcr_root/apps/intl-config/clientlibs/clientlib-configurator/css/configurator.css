@@ -1,0 +1,17 @@
+.intl-truck-configurator {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+}
+
+.intl-truck-configurator__placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    border: 1px dashed #666666;
+    background: #f5f5f5;
+    color: #1a1a1a;
+    font-family: sans-serif;
+    font-size: 14px;
+}

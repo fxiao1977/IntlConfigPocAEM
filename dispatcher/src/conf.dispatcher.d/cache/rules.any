@@ -1,0 +1,8 @@
+# Standard AEMaaCS default cache rules
+$include "./default_rules.any"
+
+# Cache International Trucks GraphQL Persisted Queries at Dispatcher/CDN
+/0100 { /glob "/graphql/execute.json/international-trucks/*" /type "allow" }
+
+# Cache compiled series rules JSON
+/0101 { /glob "/content/dam/international-trucks/rules/compiled/*.json" /type "allow" }
