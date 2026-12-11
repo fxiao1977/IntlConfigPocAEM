@@ -1,0 +1,6 @@
+{
+  "scripts": [
+    "create service user intl-config-rules-service with forced path system/cq:services/intl-config",
+    "set principal ACL for intl-config-rules-service\n    allow jcr:read on /content/dam/international-trucks\n    allow jcr:read,rep:write on /content/dam/international-trucks/rules\nend"
+  ]
+}
