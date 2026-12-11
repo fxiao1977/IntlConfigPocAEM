@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="Global Shell Config (EN-US)">
+        <data
+            cq:model="/conf/international-trucks/settings/dam/cfm/models/global-shell-config"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:primaryType="nt:unstructured"
+                locale="en-us"
+                contactDealerCta="Contact Dealer"
+                viewInventoryCta="View Inventory"
+                saveConfigPdfCta="Save My Configuration"
+                shareCta="Share"
+                customPaintDisclaimer="Paint colors shown are digital representations; final finish and custom fleet colors are confirmed with your International dealer."
+                generalSpecDisclaimer="Specifications are subject to final dealer verification, body upfit engineering, and regional availability."/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

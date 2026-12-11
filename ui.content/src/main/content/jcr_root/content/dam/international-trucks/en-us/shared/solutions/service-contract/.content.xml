@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content
+        contentFragment="{Boolean}true"
+        jcr:primaryType="dam:AssetContent"
+        jcr:title="International Performance PM Service Contract">
+        <data
+            cq:model="/conf/international-trucks/settings/dam/cfm/models/solutions-offer"
+            jcr:primaryType="nt:unstructured">
+            <master
+                jcr:primaryType="nt:unstructured"
+                solutionId="service-contract"
+                title="International Performance PM Service Contract"
+                summaryCopy="Predictable scheduled preventive maintenance across 700+ North American International dealer locations."
+                defaultOptIn="{Boolean}false"
+                ctaLabel="Include Service Contract"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>
