@@ -1,0 +1,14 @@
+query getSolutionsOffers {
+  solutionsOfferList {
+    items {
+      _path
+      solutionId
+      title
+      summaryCopy {
+        plaintext
+      }
+      defaultOptIn
+      ctaLabel
+    }
+  }
+}
