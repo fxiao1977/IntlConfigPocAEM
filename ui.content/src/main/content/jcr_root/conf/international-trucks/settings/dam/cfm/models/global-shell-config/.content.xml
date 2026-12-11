@@ -24,14 +24,28 @@
             maxGeneratedOrder="20">
             <cq:dialog jcr:primaryType="nt:unstructured" sling:resourceType="cq/gui/components/authoring/dialog">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
-                    <items jcr:primaryType="nt:unstructured">
-                        <locale jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Locale Code" name="locale" required="{Boolean}true" valueType="string"/>
-                        <contactDealerCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Contact Dealer CTA" name="contactDealerCta" translatable="{Boolean}true" valueType="string"/>
-                        <viewInventoryCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="View Inventory CTA" name="viewInventoryCta" translatable="{Boolean}true" valueType="string"/>
-                        <saveConfigPdfCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Save Configuration PDF CTA" name="saveConfigPdfCta" translatable="{Boolean}true" valueType="string"/>
-                        <shareCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Share CTA" name="shareCta" translatable="{Boolean}true" valueType="string"/>
-                        <customPaintDisclaimer jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textarea" fieldLabel="Custom Paint Disclaimer" name="customPaintDisclaimer" translatable="{Boolean}true" valueType="string"/>
-                        <generalSpecDisclaimer jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textarea" fieldLabel="General Spec Disclaimer" name="generalSpecDisclaimer" translatable="{Boolean}true" valueType="string"/>
+                    <items jcr:primaryType="nt:unstructured" maxGeneratedOrder="20">
+                        <f01_locale jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Locale Code" listOrder="1" maxlength="255" metaType="text-single" name="locale" renderReadOnly="false" required="on" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f01_locale>
+                        <f02_contactDealerCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Contact Dealer CTA" listOrder="2" maxlength="255" metaType="text-single" name="contactDealerCta" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f02_contactDealerCta>
+                        <f03_viewInventoryCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="View Inventory CTA" listOrder="3" maxlength="255" metaType="text-single" name="viewInventoryCta" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f03_viewInventoryCta>
+                        <f04_saveConfigPdfCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Save Configuration PDF CTA" listOrder="4" maxlength="255" metaType="text-single" name="saveConfigPdfCta" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f04_saveConfigPdfCta>
+                        <f05_shareCta jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Share CTA" listOrder="5" maxlength="255" metaType="text-single" name="shareCta" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f05_shareCta>
+                        <f06_customPaintDisclaimer jcr:primaryType="nt:unstructured" sling:resourceType="dam/cfm/admin/components/authoring/contenteditor/multieditor" cfm-element="Custom Paint Disclaimer" checked="false" default-mime-type="text/plain" fieldLabel="Custom Paint Disclaimer" listOrder="6" metaType="text-multi" name="customPaintDisclaimer" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string/multiline">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f06_customPaintDisclaimer>
+                        <f07_generalSpecDisclaimer jcr:primaryType="nt:unstructured" sling:resourceType="dam/cfm/admin/components/authoring/contenteditor/multieditor" cfm-element="General Spec Disclaimer" checked="false" default-mime-type="text/plain" fieldLabel="General Spec Disclaimer" listOrder="7" metaType="text-multi" name="generalSpecDisclaimer" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string/multiline">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f07_generalSpecDisclaimer>
                     </items>
                 </content>
             </cq:dialog>

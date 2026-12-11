@@ -24,12 +24,22 @@
             maxGeneratedOrder="20">
             <cq:dialog jcr:primaryType="nt:unstructured" sling:resourceType="cq/gui/components/authoring/dialog">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
-                    <items jcr:primaryType="nt:unstructured">
-                        <solutionId jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Solution ID" name="solutionId" required="{Boolean}true" valueType="string"/>
-                        <title jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Offer Title" name="title" required="{Boolean}true" translatable="{Boolean}true" valueType="string"/>
-                        <summaryCopy jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textarea" fieldLabel="Summary Copy" name="summaryCopy" translatable="{Boolean}true" valueType="string"/>
-                        <defaultOptIn jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/checkbox" fieldLabel="Default Opt-In" name="defaultOptIn" valueType="boolean"/>
-                        <ctaLabel jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="CTA Label" name="ctaLabel" translatable="{Boolean}true" valueType="string"/>
+                    <items jcr:primaryType="nt:unstructured" maxGeneratedOrder="20">
+                        <f01_solutionId jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Solution ID" listOrder="1" maxlength="255" metaType="text-single" name="solutionId" renderReadOnly="false" required="on" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f01_solutionId>
+                        <f02_title jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Offer Title" listOrder="2" maxlength="255" metaType="text-single" name="title" renderReadOnly="false" required="on" showEmptyInReadOnly="true" translatable="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f02_title>
+                        <f03_summaryCopy jcr:primaryType="nt:unstructured" sling:resourceType="dam/cfm/admin/components/authoring/contenteditor/multieditor" cfm-element="Summary Copy" checked="false" default-mime-type="text/plain" fieldLabel="Summary Copy" listOrder="3" metaType="text-multi" name="summaryCopy" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string/multiline">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f03_summaryCopy>
+                        <f04_defaultOptIn jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/checkbox" fieldLabel="Default Opt-In" listOrder="4" metaType="boolean" name="defaultOptIn" renderReadOnly="false" showEmptyInReadOnly="true" text="Default Opt-In" valueType="boolean">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f04_defaultOptIn>
+                        <f05_ctaLabel jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="CTA Label" listOrder="5" maxlength="255" metaType="text-single" name="ctaLabel" renderReadOnly="false" showEmptyInReadOnly="true" translatable="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f05_ctaLabel>
                     </items>
                 </content>
             </cq:dialog>

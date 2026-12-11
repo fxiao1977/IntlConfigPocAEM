@@ -24,13 +24,25 @@
             maxGeneratedOrder="20">
             <cq:dialog jcr:primaryType="nt:unstructured" sling:resourceType="cq/gui/components/authoring/dialog">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
-                    <items jcr:primaryType="nt:unstructured">
-                        <seriesCode jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Series Code" name="seriesCode" required="{Boolean}true" valueType="string"/>
-                        <schemaVersion jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Schema Version" name="schemaVersion" required="{Boolean}true" valueType="string"/>
-                        <sourceWorkbookPath jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Source Excel Workbook DAM Path" name="sourceWorkbookPath" valueType="string"/>
-                        <compiledRuleJsonPath jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Compiled Rules JSON DAM Path" name="compiledRuleJsonPath" required="{Boolean}true" valueType="string"/>
-                        <effectiveDate jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Effective Date (ISO)" name="effectiveDate" valueType="string"/>
-                        <validationStatus jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Validation Status" name="validationStatus" valueType="string"/>
+                    <items jcr:primaryType="nt:unstructured" maxGeneratedOrder="20">
+                        <f01_seriesCode jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Series Code" listOrder="1" maxlength="255" metaType="text-single" name="seriesCode" renderReadOnly="false" required="on" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f01_seriesCode>
+                        <f02_schemaVersion jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Schema Version" listOrder="2" maxlength="255" metaType="text-single" name="schemaVersion" renderReadOnly="false" required="on" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f02_schemaVersion>
+                        <f03_sourceWorkbookPath jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Source Excel Workbook DAM Path" listOrder="3" maxlength="512" metaType="text-single" name="sourceWorkbookPath" renderReadOnly="false" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f03_sourceWorkbookPath>
+                        <f04_compiledRuleJsonPath jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Compiled Rules JSON DAM Path" listOrder="4" maxlength="512" metaType="text-single" name="compiledRuleJsonPath" renderReadOnly="false" required="on" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f04_compiledRuleJsonPath>
+                        <f05_effectiveDate jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Effective Date (ISO)" listOrder="5" maxlength="255" metaType="text-single" name="effectiveDate" renderReadOnly="false" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f05_effectiveDate>
+                        <f06_validationStatus jcr:primaryType="nt:unstructured" sling:resourceType="granite/ui/components/coral/foundation/form/textfield" fieldLabel="Validation Status" listOrder="6" maxlength="255" metaType="text-single" name="validationStatus" renderReadOnly="false" showEmptyInReadOnly="true" valueType="string">
+                            <granite:data jcr:primaryType="nt:unstructured"/>
+                        </f06_validationStatus>
                     </items>
                 </content>
             </cq:dialog>
