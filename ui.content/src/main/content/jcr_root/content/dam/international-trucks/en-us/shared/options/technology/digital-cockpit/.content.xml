@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="Digital Gauge Cluster and 8-Inch Touchscreen">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-option" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                optionCode="digital-cockpit"
+                displayName="Digital Gauge Cluster &amp; 8&quot; Touchscreen"
+                shortDescription="Customizable high-contrast digital instrument panel paired with Apple CarPlay, Android Auto, and navigation."
+                trimTier="mid"
+                swatchType="none"
+                dmAssetToken="cockpit_digital"
+                detailModalTitle="Driver Interface"
+                detailModalBody="High-visibility digital cluster with integrated infotainment and turn-by-turn commercial routing."/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="MV Technology">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-section" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                sectionCode="technology"
+                displayName="TECHNOLOGY — SAFETY, ADAS &amp; CONNECTED FLEET"
+                selectionType="multi-select"
+                isRequired="{Boolean}false"
+                tooltipTitle="Safety &amp; Connected Fleet Technology"
+                tooltipContent="Optional driver-assistance, collision mitigation radar, and connected telematics packages."
+                options="[/content/dam/international-trucks/en-us/shared/options/technology/wingman-fusion,/content/dam/international-trucks/en-us/shared/options/technology/oncommand-telematics,/content/dam/international-trucks/en-us/shared/options/technology/digital-cockpit,/content/dam/international-trucks/en-us/shared/options/technology/surround-camera]"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>
