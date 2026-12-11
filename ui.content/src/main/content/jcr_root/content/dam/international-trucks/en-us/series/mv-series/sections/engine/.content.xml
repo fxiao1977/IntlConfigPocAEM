@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="MV Engine">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-section" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                sectionCode="powertrain"
+                displayName="Engine"
+                selectionType="single-select"
+                isRequired="{Boolean}true"
+                tooltipTitle="Cummins Diesel Powertrains"
+                tooltipContent="Compare B6.7 efficiency and L9 heavy-duty torque ratings."
+                defaultOption="/content/dam/international-trucks/en-us/shared/options/engines/cummins-b6-7"
+                options="[/content/dam/international-trucks/en-us/shared/options/engines/cummins-b6-7,/content/dam/international-trucks/en-us/shared/options/engines/cummins-l9]"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>

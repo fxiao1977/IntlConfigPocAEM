@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:dam="http://www.day.com/dam/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" jcr:mixinTypes="[mix:referenceable,cq:contentFragment]"
+    jcr:primaryType="dam:Asset">
+    <jcr:content contentFragment="{Boolean}true" jcr:primaryType="dam:AssetContent" jcr:title="MV Cab Type">
+        <data cq:model="/conf/international-trucks/settings/dam/cfm/models/config-section" jcr:primaryType="nt:unstructured">
+            <master jcr:primaryType="nt:unstructured"
+                sectionCode="cabtype"
+                displayName="Cab Type"
+                selectionType="single-select"
+                isRequired="{Boolean}true"
+                tooltipTitle="Cab Configuration"
+                tooltipContent="Choose Day Cab, Extended Cab, or Crew Cab based on crew size and body length."
+                defaultOption="/content/dam/international-trucks/en-us/series/mv-series/options/cab/day-cab"
+                options="[/content/dam/international-trucks/en-us/series/mv-series/options/cab/day-cab,/content/dam/international-trucks/en-us/series/mv-series/options/cab/extended-cab,/content/dam/international-trucks/en-us/series/mv-series/options/cab/crew-cab]"/>
+        </data>
+        <metadata jcr:primaryType="nt:unstructured"/>
+    </jcr:content>
+</jcr:root>
